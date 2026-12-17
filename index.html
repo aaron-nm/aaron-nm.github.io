@@ -3,17 +3,279 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Aaron · Portfolio</title>
-  <style>
-    body { margin: 0; min-height: 100vh; display: grid; place-items: center;
-           font-family: system-ui, sans-serif; background: #111; color: #eee; }
-    p { color: #999; }
-  </style>
+  <title>Aarón Nogueira · Desarrollador web full-stack</title>
+  <meta name="description" content="Portfolio de Aarón Nogueira Martínez, desarrollador web full-stack. Proyectos, experiencia y contacto.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
-  <main>
-    <h1>Aaron</h1>
-    <p>Portfolio en construcción.</p>
+  <a class="saltar" href="#proyectos">Saltar a los proyectos</a>
+
+  <nav class="menu" aria-label="Principal">
+    <div class="envoltorio menu-in">
+      <a class="marca" href="#inicio">Aarón Nogueira</a>
+      <ul>
+        <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#experiencia">Experiencia</a></li>
+        <li><a href="#sobre-mi">Sobre mí</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+        <!-- CV: pendiente de una versión pública del PDF
+        <li><a class="boton-cv" href="cv/Aaron-Nogueira-CV.pdf" download>CV</a></li> -->
+      </ul>
+    </div>
+  </nav>
+
+  <main id="inicio">
+    <header class="envoltorio presentacion">
+      <h1>Aarón Nogueira<br>Martínez</h1>
+      <div>
+      <p class="rol">Desarrollador web full-stack. Me centro en resolver problemas reales con software y en explicarlos con claridad.</p>
+      <ul class="enlaces">
+        <li><a href="https://github.com/aaron-nm">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/aaron-nogueira-mart%C3%ADnez-b8826636b">LinkedIn</a></li>
+        <li><a href="mailto:aaronnogueira13@gmail.com">Email</a></li>
+      </ul>
+      </div>
+    </header>
+
+    <!-- ============ PROYECTOS ============ -->
+    <section id="proyectos" class="envoltorio seccion" aria-labelledby="t-proyectos">
+      <h2 id="t-proyectos">Proyectos</h2>
+
+      <!-- Escaparate: proyecto fijo, en detalle -->
+      <article class="escaparate">
+        <div class="galeria" data-auto="6000" aria-roledescription="carrusel" aria-label="Capturas de UrbanEye">
+          <div class="diapos">
+            <figure class="diapo">
+              <img src="img/urbaneye-app-es.jpg" width="1366" height="768"
+                   alt="Mapa con las cámaras de tráfico públicas y una cámara de Lyon analizada en directo">
+              <figcaption>Mapa de cámaras y una calle de Lyon analizada en directo</figcaption>
+            </figure>
+            <figure class="diapo" hidden>
+              <img src="img/urbaneye-demo-es.jpg" width="1366" height="768" loading="lazy"
+                   alt="Vídeo de demostración con 20 vehículos detectados y clasificados en coches, motos, camiones y autobuses">
+              <figcaption>Cada vehículo, detectado y clasificado por tipo</figcaption>
+            </figure>
+            <figure class="diapo" hidden>
+              <img src="img/urbaneye-movil-es.jpg" width="780" height="1688" loading="lazy"
+                   alt="UrbanEye en un móvil, con la cámara analizada arriba y el mapa debajo">
+              <figcaption>También funciona en el móvil, con el modelo en el propio teléfono</figcaption>
+            </figure>
+          </div>
+          <div class="galeria-controles">
+            <button type="button" class="ant" aria-label="Captura anterior">&larr;</button>
+            <span class="contador" aria-live="polite">1 / 3</span>
+            <button type="button" class="sig" aria-label="Captura siguiente">&rarr;</button>
+            <div class="progreso" aria-hidden="true"><span></span></div>
+          </div>
+        </div>
+        <div class="escaparate-texto">
+          <p class="tipos"><span class="tipo" style="--c:var(--ia)">Visión artificial</span><span class="tipo" style="--c:var(--web)">Web</span></p>
+          <h3>UrbanEye</h3>
+          <dl class="problema">
+            <dt>El problema</dt>
+            <dd>Contar el tráfico de una calle suele exigir sensores en el asfalto, conteos manuales o enviar vídeo a un servidor.</dd>
+            <dt>La solución</dt>
+            <dd>Aprovechar las cámaras de tráfico públicas que ya existen. Un modelo YOLO entrenado en Python detecta, clasifica y sigue cada vehículo o peatón en tiempo real, dentro del navegador.</dd>
+          </dl>
+          <ul class="logros">
+            <li>28 cámaras oficiales en Delaware, Honolulu, California y Lyon</li>
+            <li>Cada vehículo se cuenta una sola vez gracias al seguimiento entre fotogramas</li>
+            <li>Ninguna imagen sale del dispositivo: sin servidor y sin instalar nada</li>
+            <li>Registro por minuto exportable a CSV, por franja horaria y tipo de vehículo</li>
+          </ul>
+          <p class="tecnologias">Python · YOLO11 · ONNX Runtime Web · WebGPU · JavaScript · Leaflet · Docker</p>
+          <div class="botones">
+            <a class="boton lleno" href="https://aaron-nm.github.io/UrbanEye/">Abrir la demo</a>
+            <a class="boton" href="https://github.com/aaron-nm/UrbanEye">Ver el código</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Más proyectos: se cambian a mano -->
+      <div class="carrusel" aria-label="Más proyectos">
+        <div class="carrusel-cabecera">
+          <h3 class="carrusel-titulo">Más proyectos</h3>
+          <div class="carrusel-nav">
+            <div class="pestanas" role="tablist" aria-label="Elegir proyecto">
+              <button type="button" role="tab" id="pest-1" aria-controls="tarjeta-1" aria-selected="true">Phansite</button>
+              <button type="button" role="tab" id="pest-2" aria-controls="tarjeta-2" aria-selected="false" tabindex="-1">Aplicación 3D</button>
+            </div>
+            <button type="button" class="flecha" data-mover="-1" aria-label="Proyecto anterior">&larr;</button>
+            <button type="button" class="flecha" data-mover="1" aria-label="Proyecto siguiente">&rarr;</button>
+          </div>
+        </div>
+
+        <div class="pista">
+          <article class="tarjeta" id="tarjeta-1" role="tabpanel" aria-labelledby="pest-1">
+            <div class="galeria" style="--ratio: 16 / 10" aria-roledescription="carrusel" aria-label="Capturas de Phansite">
+              <div class="diapos">
+                <figure class="diapo">
+                  <img src="img/phansite-encuesta.jpg" width="800" height="500" loading="lazy"
+                       alt="Portada de Phansite: encuesta de la comunidad con el porcentaje de votos en directo sobre un fondo de estrellas">
+                  <figcaption>Portada con la encuesta y sus resultados en directo</figcaption>
+                </figure>
+                <figure class="diapo" hidden>
+                  <img src="img/phansite-comentarios.jpg" width="800" height="500" loading="lazy"
+                       alt="Sección de comentarios con un titular hecho de letras recortadas y cajas inclinadas">
+                  <figcaption>Titulares de letras recortadas, como una nota de rescate</figcaption>
+                </figure>
+                <figure class="diapo" hidden>
+                  <img src="img/phansite-login.jpg" width="800" height="500" loading="lazy"
+                       alt="Pantalla de inicio de sesión en negro con bordes de papel rasgado y un botón rojo inclinado">
+                  <figcaption>Inicio de sesión con bordes de papel rasgado</figcaption>
+                </figure>
+              </div>
+              <div class="galeria-controles">
+                <button type="button" class="ant" aria-label="Captura anterior">&larr;</button>
+                <span class="contador" aria-live="polite">1 / 3</span>
+                <button type="button" class="sig" aria-label="Captura siguiente">&rarr;</button>
+              </div>
+            </div>
+            <div class="tarjeta-texto">
+              <p class="tipos"><span class="tipo" style="--c:var(--web)">Web full-stack</span><span class="tipo" style="--c:var(--tresd)">Diseño de interfaz</span><span class="tipo" style="--c:var(--equipo)">En equipo</span></p>
+              <h4>Phansite</h4>
+              <p>Red social en tiempo real, proyecto final de DAW hecho en pareja. La comunidad publica peticiones anónimas, las vota, participa en encuestas en directo y se escribe mensajes.</p>
+              <p>El diseño recrea la estética del videojuego Persona 5: titulares con letras recortadas, rojo, negro y blanco, fondos de estrellas, cajas inclinadas y bordes de papel rasgado, con un reproductor de música integrado.</p>
+              <ul class="logros">
+                <li>Registro con verificación por email, JWT, roles y panel de moderación</li>
+                <li>Mensajes, encuestas y usuarios conectados en directo con Socket.io</li>
+                <li>Interfaz en castellano e inglés</li>
+              </ul>
+              <p class="tecnologias">React · Vite · Tailwind · Node.js · Express · Socket.io · PostgreSQL</p>
+              <div class="botones">
+                <a class="boton lleno" href="https://phansite.onrender.com/">Abrir la demo</a>
+                <a class="boton" href="https://github.com/mincxnta/phansite">Ver el código</a>
+              </div>
+              <p class="nota">La demo está en un servidor gratuito: la primera carga puede tardar medio minuto.</p>
+            </div>
+          </article>
+
+          <article class="tarjeta" id="tarjeta-2" role="tabpanel" aria-labelledby="pest-2" hidden>
+            <div class="proximamente" aria-hidden="true">
+              <span>Próximamente</span>
+            </div>
+            <div class="tarjeta-texto">
+              <p class="tipos"><span class="tipo" style="--c:var(--tresd)">3D en tiempo real</span><span class="tipo" style="--c:var(--gris)">En desarrollo</span></p>
+              <h4>Aplicación 3D interactiva</h4>
+              <p>Proyecto propio en Unity y C#. Se revelará próximamente.</p>
+              <ul class="logros">
+                <li>IA propia para los personajes: toma de decisiones y posicionamiento automático, con herramientas de depuración</li>
+                <li>Arquitectura modular basada en datos y soporte para varios idiomas</li>
+                <li>Más de 220 commits de historial en Git</li>
+              </ul>
+              <p class="tecnologias">Unity · C#</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STACK ============ -->
+    <section id="stack" class="envoltorio seccion" aria-labelledby="t-stack">
+      <h2 id="t-stack">Con qué trabajo</h2>
+      <dl class="stack">
+        <div><dt>Front-end</dt><dd>HTML, CSS, JavaScript, React, Angular</dd></div>
+        <div><dt>Back-end</dt><dd>Node.js, PHP, Python</dd></div>
+        <div><dt>Bases de datos</dt><dd>SQL, PostgreSQL, MongoDB</dd></div>
+        <div><dt>IA y datos</dt><dd>YOLO, Pandas, Matplotlib, Scikit-learn</dd></div>
+        <div><dt>Despliegue</dt><dd>Git y GitHub, Docker, Render</dd></div>
+        <div><dt>Sistemas</dt><dd>Linux y Windows, redes, servidores</dd></div>
+        <div><dt>Otros lenguajes</dt><dd>C, C#</dd></div>
+        <div><dt>Herramientas</dt><dd>Odoo (ERP), Trello</dd></div>
+      </dl>
+    </section>
+
+    <!-- ============ EXPERIENCIA Y FORMACIÓN ============ -->
+    <section id="experiencia" class="envoltorio seccion" aria-labelledby="t-experiencia">
+      <h2 id="t-experiencia">Experiencia y formación</h2>
+      <div class="dos-columnas">
+        <div>
+          <h3 class="subtitulo">Experiencia</h3>
+          <ol class="linea">
+            <li>
+              <p class="cuando">Actualidad</p>
+              <h4>Desarrollador de aplicaciones 3D en C#</h4>
+              <p class="donde">Proyecto propio</p>
+              <p>Aplicación 3D interactiva en tiempo real con Unity, con IA propia para los personajes.</p>
+            </li>
+            <li>
+              <p class="cuando">Actualidad, media jornada</p>
+              <h4>Asesor comercial</h4>
+              <p class="donde">MediaMarkt</p>
+              <p>Detecto qué necesita de verdad cada cliente y le recomiendo la mejor solución, en castellano, catalán o inglés.</p>
+            </li>
+            <li>
+              <h4>Desarrollador web</h4>
+              <p class="donde">IRIS Technology</p>
+              <p>Primera versión del sistema de detección de vehículos y entrenamiento del modelo YOLO en Python. Análisis de datos con Pandas, Matplotlib, Scikit-learn y Jupyter. Aplicaciones web y móviles con Angular y React Native.</p>
+            </li>
+            <li>
+              <h4>Técnico informático</h4>
+              <p class="donde">LIFE Informàtica</p>
+              <p>Diagnóstico de incidencias en equipos y redes, montaje de ordenadores y servidores, instalación de sistemas operativos.</p>
+            </li>
+          </ol>
+        </div>
+        <div>
+          <h3 class="subtitulo">Formación</h3>
+          <ol class="linea">
+            <li>
+              <p class="cuando">2023 – 2025</p>
+              <h4>Grado Superior en Desarrollo de Aplicaciones Web</h4>
+              <p class="donde">Instituto Marianao</p>
+            </li>
+            <li>
+              <p class="cuando">2021 – 2023</p>
+              <h4>Grado Medio en Sistemas Microinformáticos y Redes</h4>
+              <p class="donde">Instituto Marianao</p>
+            </li>
+          </ol>
+          <h3 class="subtitulo">Certificaciones</h3>
+          <ul class="certificados">
+            <li>Introduction to Model Context Protocol <span>Claude Academy</span></li>
+            <li>Model Context Protocol: Advanced Topics <span>Claude Academy</span></li>
+            <li>IA para potenciar negocios <span>Santander Open Academy</span></li>
+            <li>Git y GitHub desde cero <span>midudev</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SOBRE MÍ ============ -->
+    <section id="sobre-mi" class="envoltorio seccion" aria-labelledby="t-sobre-mi">
+      <h2 id="t-sobre-mi">Sobre mí</h2>
+      <div class="dos-columnas">
+        <p class="destacado">Vengo de sistemas y redes y acabé en el desarrollo web. Me gusta empezar por el problema, no por la tecnología.</p>
+        <div>
+          <p>Mi experiencia comercial me ha enseñado a escuchar al cliente y a explicarle soluciones técnicas sin jerga. Aprendo rápido y me adapto bien al trabajo en equipo.</p>
+          <dl class="idiomas">
+            <div><dt>Castellano</dt><dd>Nativo</dd></div>
+            <div><dt>Catalán</dt><dd>Nativo</dd></div>
+            <div><dt>Inglés</dt><dd>B1 certificado, preparando el B2</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACTO ============ -->
+    <section id="contacto" class="envoltorio seccion contacto" aria-labelledby="t-contacto">
+      <h2 id="t-contacto">Contacto</h2>
+      <p>¿Tienes un proyecto o una vacante? Escríbeme.</p>
+      <a class="correo" href="mailto:aaronnogueira13@gmail.com">aaronnogueira13@gmail.com</a>
+      <ul class="enlaces">
+        <li><a href="https://www.linkedin.com/in/aaron-nogueira-mart%C3%ADnez-b8826636b">LinkedIn</a></li>
+        <li><a href="https://github.com/aaron-nm">GitHub</a></li>
+      </ul>
+    </section>
   </main>
+
+  <footer class="envoltorio pie">
+    <p>© 2026 Aarón Nogueira Martínez</p>
+  </footer>
+
+  <script src="js/carrusel.js" defer></script>
 </body>
 </html>

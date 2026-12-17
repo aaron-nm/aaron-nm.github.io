@@ -1,0 +1,234 @@
+/* ============================================================
+   Portfolio · Aarón Nogueira
+   Paleta: hormigón claro + asfalto. Los colores solo marcan
+   el tipo de proyecto (cuadradito de las etiquetas).
+   ============================================================ */
+:root {
+  --hormigon: #E4E2DD;
+  --hormigon-2: #D9D6D0;
+  --linea: #C6C3BC;
+  --asfalto: #1D2125;
+  --gris: #63686D;
+
+  --web: #2F6BFF;
+  --ia: #D9700A;
+  --tresd: #D6337F;
+  --equipo: #14966A;
+
+  --estrecha: 62%;
+  --normal: 100%;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+body {
+  background: var(--hormigon);
+  color: var(--asfalto);
+  font: 400 1.0625rem/1.6 "Archivo", system-ui, sans-serif;
+  font-stretch: var(--normal);
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: 4px; }
+ul, ol { padding: 0; list-style: none; }
+:focus-visible { outline: 3px solid var(--web); outline-offset: 3px; }
+
+.envoltorio { max-width: 72rem; margin: 0 auto; padding: 0 1.5rem; }
+
+.saltar {
+  position: absolute; left: 1rem; top: -3rem; z-index: 20;
+  background: var(--asfalto); color: var(--hormigon); padding: .5rem 1rem;
+}
+.saltar:focus { top: 1rem; }
+
+/* ---------- Menú fijo ---------- */
+.menu {
+  position: sticky; top: 0; z-index: 10;
+  background: color-mix(in srgb, var(--hormigon) 92%, transparent);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--linea);
+}
+.menu-in { display: flex; justify-content: space-between; align-items: center; height: 3.75rem; gap: 1rem; }
+.marca { font-weight: 800; font-stretch: var(--estrecha); font-size: 1.35rem; text-decoration: none; }
+.menu ul { display: flex; gap: 1.6rem; align-items: center; font-weight: 600; font-size: .95rem; }
+.menu ul a { text-decoration: none; }
+.menu ul a:hover { text-decoration: underline; }
+.boton-cv { border: 2px solid var(--asfalto); padding: .3rem .8rem; }
+.boton-cv:hover { background: var(--asfalto); color: var(--hormigon); text-decoration: none !important; }
+
+/* ---------- Presentación (corta: los proyectos asoman debajo) ---------- */
+.presentacion {
+  padding-top: 3rem; padding-bottom: 2rem;
+  display: grid; grid-template-columns: 1.3fr 1fr; gap: 1rem 3rem; align-items: end;
+}
+.presentacion h1 {
+  font-size: clamp(2.8rem, 6.4vw, 5.6rem);
+  font-weight: 900; font-stretch: var(--estrecha);
+  line-height: .92; letter-spacing: -.01em;
+}
+.rol { font-size: clamp(1.1rem, 1.8vw, 1.3rem); max-width: 40ch; line-height: 1.45; }
+.enlaces { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; margin-top: 1rem; font-weight: 600; }
+
+/* ---------- Secciones ---------- */
+.seccion { padding-top: 2rem; padding-bottom: 5rem; }
+.seccion > h2 {
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  font-weight: 800; font-stretch: var(--estrecha); line-height: 1;
+  border-top: 2px solid var(--asfalto);
+  padding-top: 1.25rem; margin-bottom: 2.25rem;
+}
+h3, h4 { line-height: 1.15; }
+
+/* Etiquetas de tipo: el único color de la página */
+.tipos { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; font-size: .9rem; font-weight: 600; color: var(--gris); }
+.tipo { display: inline-flex; align-items: center; gap: .45rem; }
+.tipo::before { content: ""; width: .8rem; height: .8rem; border: 3px solid var(--c); }
+
+.logros { margin: 1rem 0; display: grid; gap: .35rem; }
+.logros li { padding-left: 1.2rem; position: relative; }
+.logros li::before { content: ""; position: absolute; left: 0; top: .7em; width: .5rem; height: 2px; background: var(--asfalto); }
+.tecnologias { font-size: .95rem; color: var(--gris); }
+.nota { font-size: .85rem; color: var(--gris); margin-top: .75rem; }
+
+.botones { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.4rem; }
+.boton {
+  display: inline-block; padding: .7rem 1.1rem;
+  font-weight: 700; text-decoration: none;
+  border: 2px solid var(--asfalto);
+  transition: background-color .15s, color .15s;
+}
+.boton.lleno { background: var(--asfalto); color: var(--hormigon); }
+.boton:hover { background: var(--web); border-color: var(--web); color: #fff; }
+
+/* ---------- Escaparate ---------- */
+.escaparate { display: grid; grid-template-columns: 1.35fr 1fr; gap: 2.5rem; align-items: start; }
+.escaparate h3 { font-size: clamp(2.4rem, 4.5vw, 3.4rem); font-weight: 800; font-stretch: var(--estrecha); margin: .6rem 0 1rem; }
+.problema dt { font-weight: 700; font-size: .95rem; }
+.problema dd { margin: 0 0 .8rem; }
+
+/* ---------- Galería de capturas ---------- */
+.galeria { min-width: 0; }
+.diapos {
+  display: grid; aspect-ratio: var(--ratio, 1366 / 768);
+  background: var(--asfalto); border: 2px solid var(--asfalto); overflow: hidden;
+}
+.diapo { grid-area: 1 / 1; min-height: 0; transition: opacity .4s ease, visibility .4s; }
+.diapo[hidden] { display: block; visibility: hidden; opacity: 0; }
+.diapo img { width: 100%; height: 100%; object-fit: contain; }
+.diapo figcaption {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
+}
+.galeria-controles { display: flex; align-items: center; gap: .5rem; margin-top: .6rem; }
+.galeria-controles .contador { font-size: .9rem; font-weight: 600; min-width: 3.2rem; text-align: center; font-variant-numeric: tabular-nums; }
+.galeria-controles .leyenda { flex: 1; font-size: .9rem; color: var(--gris); margin-left: .5rem; }
+.galeria .progreso { flex: 0 0 4rem; height: 2px; background: var(--linea); overflow: hidden; }
+.galeria .progreso span { display: block; height: 100%; background: var(--asfalto); transform-origin: left; transform: scaleX(0); }
+.ant, .sig, .flecha {
+  font: inherit; font-weight: 700; cursor: pointer; line-height: 1;
+  width: 2.4rem; height: 2.4rem; display: grid; place-items: center;
+  background: none; border: 2px solid var(--asfalto); color: var(--asfalto);
+}
+.ant:hover, .sig:hover, .flecha:hover { background: var(--asfalto); color: var(--hormigon); }
+
+/* ---------- Carrusel de tarjetas ---------- */
+.carrusel { margin-top: 4.5rem; }
+.carrusel-cabecera {
+  display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 1rem;
+  border-bottom: 1px solid var(--linea); padding-bottom: .75rem; margin-bottom: 1.75rem;
+}
+.carrusel-nav { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.carrusel-titulo { font-size: 1.6rem; font-weight: 800; font-stretch: var(--estrecha); }
+.pestanas { display: flex; gap: .25rem; }
+.pestanas button {
+  font: inherit; font-weight: 600; font-size: .95rem; cursor: pointer;
+  background: none; border: 2px solid transparent; color: var(--gris);
+  padding: .35rem .8rem;
+}
+.pestanas button:hover { color: var(--asfalto); }
+.pestanas button[aria-selected="true"] { color: var(--asfalto); border-color: var(--asfalto); }
+
+/* Todas las tarjetas ocupan la misma celda: la altura no salta al cambiar */
+.pista { display: grid; }
+.tarjeta {
+  grid-area: 1 / 1;
+  display: grid; grid-template-columns: 1fr 1.15fr; gap: 2.25rem; align-items: start;
+  transition: opacity .45s ease, transform .45s ease, visibility .45s;
+}
+.tarjeta[hidden] { display: grid; visibility: hidden; opacity: 0; transform: translateX(1.5rem); pointer-events: none; }
+.tarjeta h4 { font-size: 2rem; font-weight: 800; font-stretch: var(--estrecha); margin: .5rem 0 .75rem; }
+.tarjeta-texto > p:not(.tipos):not(.tecnologias):not(.nota) { max-width: 58ch; }
+.tarjeta-texto > p + p { margin-top: .75rem; }
+
+.proximamente {
+  aspect-ratio: 16 / 10; border: 2px dashed var(--asfalto); display: grid; place-items: center;
+  background:
+    repeating-linear-gradient(-45deg, transparent 0 14px, color-mix(in srgb, var(--tresd) 14%, transparent) 14px 16px),
+    var(--hormigon-2);
+}
+.proximamente span {
+  font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 900; font-stretch: var(--estrecha);
+  background: var(--hormigon); padding: .2rem .9rem; border: 2px solid var(--asfalto);
+}
+
+/* ---------- Stack ---------- */
+.stack { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 0 2.5rem; }
+.stack div { padding: .8rem 0; border-bottom: 1px solid var(--linea); }
+.stack dt { font-weight: 700; }
+.stack dd { margin: 0; color: var(--gris); }
+
+/* ---------- Experiencia y formación ---------- */
+.dos-columnas { display: grid; grid-template-columns: 1.2fr 1fr; gap: 3.5rem; }
+.subtitulo { font-size: 1.5rem; font-weight: 800; font-stretch: var(--estrecha); margin-bottom: 1rem; }
+.subtitulo:not(:first-child) { margin-top: 2.5rem; }
+.linea { border-left: 2px solid var(--asfalto); }
+.linea li { position: relative; padding: 0 0 1.75rem 1.5rem; }
+.linea li::before {
+  content: ""; position: absolute; left: -7px; top: .35rem;
+  width: 12px; height: 12px; background: var(--hormigon); border: 2px solid var(--asfalto);
+}
+.linea li:last-child { padding-bottom: .25rem; }
+.cuando { font-size: .9rem; font-weight: 600; color: var(--gris); }
+.linea h4 { font-size: 1.15rem; }
+.donde { font-weight: 600; margin-bottom: .35rem; }
+.linea p:not(.cuando):not(.donde) { max-width: 60ch; }
+.certificados { display: grid; gap: .5rem; }
+.certificados span { display: block; font-size: .9rem; color: var(--gris); }
+
+/* ---------- Sobre mí ---------- */
+.destacado { font-size: clamp(1.4rem, 2.6vw, 1.9rem); line-height: 1.3; font-weight: 500; max-width: 26ch; }
+.idiomas { margin-top: 1.5rem; display: grid; gap: .4rem; }
+.idiomas div { display: flex; gap: 1rem; border-bottom: 1px solid var(--linea); padding-bottom: .4rem; }
+.idiomas dt { font-weight: 700; min-width: 7rem; }
+.idiomas dd { margin: 0; color: var(--gris); }
+
+/* ---------- Contacto ---------- */
+.contacto .correo {
+  display: inline-block; margin-top: 1rem;
+  font-size: clamp(1.6rem, 5vw, 3.2rem); font-weight: 800; font-stretch: var(--estrecha);
+  text-decoration: none; border-bottom: 4px solid var(--web); line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+.contacto .correo:hover { color: var(--web); }
+
+.pie { padding-bottom: 2.5rem; color: var(--gris); font-size: .9rem; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 860px) {
+  .escaparate, .tarjeta, .dos-columnas, .presentacion { grid-template-columns: 1fr; gap: 1.5rem; }
+  .dos-columnas { gap: 2.5rem; }
+}
+@media (max-width: 640px) {
+  .menu ul li:not(:last-child) { display: none; }
+  .menu ul li:last-child { display: block; }
+  .presentacion { padding-top: 2.5rem; }
+  .carrusel-cabecera { align-items: start; flex-direction: column; }
+  .galeria-controles { flex-wrap: wrap; }
+  .galeria-controles .leyenda { order: 5; flex-basis: 100%; margin-left: 0; }
+  .galeria .progreso { flex: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .tarjeta, .boton, .diapo { transition: none; }
+}
